@@ -1,0 +1,10 @@
+# Ignore local environment
+/.vscode
+/.idea
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore database credentials if you change later
+.env
