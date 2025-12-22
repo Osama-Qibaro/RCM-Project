@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام حجز المواعيد الطبية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- صفحة تسجيل الدخول المنفصلة -->
+    <div id="loginPage" class="login-page">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-hospital-alt"></i>
+                        نظام حجز المواعيد الطبية
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="login-main">
+            <div class="login-container">
+                <div class="login-header">
+                    <h2><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</h2>
+                    <p>الرجاء إدخال بياناتك للدخول إلى النظام</p>
+                </div>
+                
+                <!-- نموذج تسجيل الدخول للمريض -->
+                <form id="patientLoginForm" class="login-form active">
+                    <div class="form-group">
+                        <label for="patientEmail">البريد الإلكتروني</label>
+                        <input type="email" id="patientEmail" placeholder="example@gmail.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patientPassword">كلمة المرور</label>
+                        <input type="password" id="patientPassword" placeholder="أدخل كلمة المرور" required>
+                    </div>
+                    
+                    <div id="patientLoginError" class="error-message" style="display: none;">
+                        البريد الإلكتروني أو كلمة المرور غير صحيحة
+                    </div>
+                    
+                    <button type="submit" class="btn" id="patientLoginBtn">تسجيل الدخول</button>
+                    
+                    <div style="margin-top: 20px; text-align: center;">
+                        <p>ليس لديك حساب؟ <a href="#" id="showRegisterForm" style="color: #1a73e8;">سجل هنا</a></p>
+                    </div>
+                </form>
+                
+                <!-- نموذج تسجيل حساب جديد -->
+                <form id="registerForm" class="login-form">
+                    <div class="form-group">
+                        <label for="registerName">الاسم الكامل</label>
+                        <input type="text" id="registerName" placeholder="أدخل اسمك الكامل" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail">البريد الإلكتروني</label>
+                        <input type="email" id="registerEmail" placeholder="example@gmail.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPhone">رقم الهاتف</label>
+                        <input type="tel" id="registerPhone" placeholder="أدخل رقم هاتفك" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword">كلمة المرور</label>
+                        <input type="password" id="registerPassword" placeholder="أنشئ كلمة مرور قوية" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">تأكيد كلمة المرور</label>
+                        <input type="password" id="registerConfirmPassword" placeholder="أعد إدخال كلمة المرور" required>
+                    </div>
+                    
+                    <div id="registerError" class="error-message" style="display: none;">
+                        كلمات المرور غير متطابقة أو البريد الإلكتروني مستخدم مسبقاً
+                    </div>
+                    
+                    <div id="registerSuccess" class="success-message" style="display: none;">
+                        تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.
+                    </div>
+                    
+                    <button type="submit" class="btn" id="registerBtn">إنشاء حساب</button>
+                    
+                    <div style="margin-top: 20px; text-align: center;">
+                        <p>لديك حساب بالفعل؟ <a href="#" id="showLoginForm" style="color: #1a73e8;">سجل الدخول هنا</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>عن النظام</h3>
+                        <p>نظام حجز المواعيد الطبية هو نظام إلكتروني متكامل يهدف إلى تسهيل عملية حجز المواعيد الطبية وتوفير الوقت والجهد للمرضى.</p>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>اتصل بنا</h3>
+                        <p>البريد الإلكتروني: wasem766w@gmail.com</p>
+                        <p>الهاتف: +693 930032465</p>
+                        <p>العنوان:ادلب /الجمهورية العربية السورية</p>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>جميع الحقوق محفوظة &copy; 2025 نظام حجز المواعيد الطبية</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- التطبيق الرئيسي -->
+    <div id="mainApp" style="display: none;">
+        <!-- الهيدر -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-hospital-alt"></i>
+                        نظام حجز المواعيد الطبية
+                    </div>
+                    <nav>
+                        <ul>
+                            <li><a href="#" class="nav-link active" data-section="clinics-section">العيادات</a></li>
+                            <li><a href="#" class="nav-link" data-section="doctors-section">الأطباء</a></li>
+                            <li><a href="#" class="nav-link" data-section="appointment-section">المواعيد</a></li>
+                            <li><a href="#" class="nav-link" data-section="patient-info-section">المعلومات الصحية</a></li>
+                            <li><a href="#" class="nav-link" data-section="confirmation-section">تأكيد الحجز</a></li>
+                            <li><a href="#" class="nav-link" data-section="my-appointments-section">مواعيدي</a></li>
+                        </ul>
+                    </nav>
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userGreeting">مرحباً، محمد</span>
+                        <button class="logout-btn" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- شريط التقدم -->
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress-step active" id="step1">
+                    <div class="step-icon">1</div>
+                    <div class="step-label">اختيار العيادة</div>
+                </div>
+                <div class="progress-step" id="step2">
+                    <div class="step-icon">2</div>
+                    <div class="step-label">اختيار الطبيب</div>
+                </div>
+                <div class="progress-step" id="step3">
+                    <div class="step-icon">3</div>
+                    <div class="step-label">تحديد الموعد</div>
+                </div>
+                <div class="progress-step" id="step4">
+                    <div class="step-icon">4</div>
+                    <div class="step-label">المعلومات الصحية</div>
+                </div>
+                <div class="progress-step" id="step5">
+                    <div class="step-icon">5</div>
+                    <div class="step-label">تأكيد الحجز</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="container">
+            <!-- قسم العيادات -->
+            <section id="clinics-section" class="section active-section">
+                <h2 class="section-title"><i class="fas fa-clinic-medical"></i> العيادات المتاحة</h2>
+                <p>اختر العيادة التي تريد حجز موعد فيها</p>
+                
+                <div class="clinics-grid" id="clinicsGrid">
+                    <!-- سيتم تعبئة العيادات ديناميكياً -->
+                </div>
+            </section>
+
+            <!-- قسم الأطباء -->
+            <section id="doctors-section" class="section">
+                <h2 class="section-title"><i class="fas fa-user-md"></i> الأطباء</h2>
+                <p>اختر الطبيب المطلوب من العيادة: <span id="selectedClinicName" style="font-weight: bold; color: #1a73e8;"></span></p>
+                
+                <div class="doctors-grid" id="doctorsGrid">
+                    <!-- سيتم تعبئة الأطباء ديناميكياً -->
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-secondary" id="backToClinicsBtn">العودة إلى العيادات</button>
+                </div>
+            </section>
+
+            <!-- قسم المواعيد -->
+            <section id="appointment-section" class="section">
+                <h2 class="section-title"><i class="far fa-calendar-alt"></i> تحديد الموعد</h2>
+                <p>اختر التاريخ والوقت المناسبين لحجز موعد مع الطبيب: <span id="selectedDoctorName" style="font-weight: bold; color: #1a73e8;"></span></p>
+                
+                <div id="appointmentError" class="error-message" style="display: none;">
+                    هذا الموعد محجوز مسبقاً، يرجى اختيار موعد آخر
+                </div>
+                
+                <div class="appointment-container">
+                    <div class="calendar">
+                        <h3 style="margin-bottom: 15px;">التاريخ</h3>
+                        <div class="calendar-header">
+                            <button class="btn-secondary" style="padding: 8px 15px; width: auto;" id="prevMonthBtn">&lt; الشهر السابق</button>
+                            <h4 id="currentMonth">شهر 2025</h4>
+                            <button class="btn-secondary" style="padding: 8px 15px; width: auto;" id="nextMonthBtn">الشهر التالي &gt;</button>
+                        </div>
+                        <div class="days-navigation">
+                            <button class="btn-secondary" style="padding: 5px 10px; font-size: 12px; margin: 5px;" id="showNext30DaysBtn">عرض الـ 30 يوم القادمة</button>
+                            <button class="btn-secondary" style="padding: 5px 10px; font-size: 12px; margin: 5px;" id="showCurrentMonthBtn">عرض الشهر الحالي</button>
+                        </div>
+                        <div class="calendar-grid" id="calendarDates">
+                            <!-- سيتم تعبئة التواريخ ديناميكياً -->
+                        </div>
+                    </div>
+                    
+                    <div class="time-slots">
+                        <h3 style="margin-bottom: 15px;">الوقت</h3>
+                        <p>المواعيد المتاحة ليوم: <span id="selectedDateDisplay" style="font-weight: bold;"></span></p>
+                        
+                        <div class="time-slots-grid" id="timeSlotsGrid">
+                            <!-- سيتم تعبئة الأوقات ديناميكياً -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-secondary" id="backToDoctorsBtn">العودة إلى الأطباء</button>
+                    <button class="btn" id="confirmTimeBtn" disabled>تأكيد الموعد والمتابعة</button>
+                </div>
+            </section>
+
+            <!-- قسم المعلومات الصحية -->
+            <section id="patient-info-section" class="section">
+                <h2 class="section-title"><i class="fas fa-heartbeat"></i> المعلومات الصحية</h2>
+                <p>الرجاء إدخال المعلومات الصحية الأساسية للمساعدة في تقديم أفضل رعاية طبية</p>
+                
+                <div id="patientInfoError" class="error-message" style="display: none;">
+                    الرجاء ملء جميع الحقول المطلوبة
+                </div>
+                
+                <div class="form-group">
+                    <label for="patientAge">العمر</label>
+                    <input type="number" id="patientAge" min="1" max="120" placeholder="أدخل عمرك" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="patientCity">المدينة</label>
+                    <input type="text" id="patientCity" placeholder="أدخل مدينتك" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="chronicDiseases">هل تعاني من أمراض مزمنة؟</label>
+                    <select id="chronicDiseases" required>
+                        <option value="">اختر...</option>
+                        <option value="no">لا</option>
+                        <option value="yes">نعم</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="diseaseDetailsContainer" style="display: none;">
+                    <label for="diseaseDetails">تفاصيل الأمراض المزمنة</label>
+                    <textarea id="diseaseDetails" rows="4" placeholder="يرجى ذكر الأمراض المزمنة التي تعاني منها (مثل: السكري، ضغط الدم، الربو، إلخ...)"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="allergies">هل لديك حساسية من أي أدوية أو أطعمة؟</label>
+                    <textarea id="allergies" rows="3" placeholder="اذكر أي حساسية معروفة لديك (إن وجدت)"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="currentMedications">الأدوية الحالية</label>
+                    <textarea id="currentMedications" rows="3" placeholder="اذخر الأدوية التي تتناولها حالياً (إن وجدت)"></textarea>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-secondary" id="backToAppointmentInfoBtn">العودة إلى المواعيد</button>
+                    <button class="btn" id="confirmPatientInfoBtn">متابعة إلى التأكيد</button>
+                </div>
+            </section>
+
+            <!-- قسم تأكيد الحجز -->
+            <section id="confirmation-section" class="section">
+                <h2 class="section-title"><i class="fas fa-check-circle"></i> تأكيد الحجز</h2>
+                <p>الرجاء مراجعة معلومات الحجز والتأكيد</p>
+                
+                <div class="confirmation-details" id="confirmationDetails">
+                    <div class="confirmation-header">
+                        <h2>تأكيد حجز الموعد الطبي</h2>
+                        <p>رقم الحجز: <span id="bookingNumber">MB-2025-001</span></p>
+                    </div>
+                    
+                    <div class="confirmation-body">
+                        <div class="confirmation-section">
+                            <h3>معلومات العيادة والطبيب</h3>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">العيادة:</div>
+                                <div class="confirmation-value" id="summaryClinic">عيادة القلب</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">الطبيب:</div>
+                                <div class="confirmation-value" id="summaryDoctor">د. أحمد محمد</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">التخصص:</div>
+                                <div class="confirmation-value" id="summarySpecialty">أمراض القلب</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">مكان الكشف:</div>
+                                <div class="confirmation-value" id="summaryLocation">المستشفى التخصصي - الطابق الثالث</div>
+                            </div>
+                        </div>
+                        
+                        <div class="confirmation-section">
+                            <h3>تفاصيل الموعد</h3>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">التاريخ:</div>
+                                <div class="confirmation-value" id="summaryDate">الأحد 15 أكتوبر 2025</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">الوقت:</div>
+                                <div class="confirmation-value" id="summaryTime">10:30 صباحاً</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">مدة الكشف:</div>
+                                <div class="confirmation-value">60 دقيقة</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">رقم الغرفة:</div>
+                                <div class="confirmation-value" id="summaryRoom">305</div>
+                            </div>
+                        </div>
+                        
+                        <div class="confirmation-section">
+                            <h3>معلومات المريض الصحية</h3>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">الاسم الكامل:</div>
+                                <div class="confirmation-value" id="summaryPatientName">محمد أحمد</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">العمر:</div>
+                                <div class="confirmation-value" id="summaryAge">35 سنة</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">المدينة:</div>
+                                <div class="confirmation-value" id="summaryCity">الرياض</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">رقم الهاتف:</div>
+                                <div class="confirmation-value" id="summaryPhone">+966 123 456 789</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">البريد الإلكتروني:</div>
+                                <div class="confirmation-value" id="summaryEmail">mohamed@gmail.com</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">أمراض مزمنة:</div>
+                                <div class="confirmation-value" id="summaryChronicDiseases">لا</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">تفاصيل الأمراض:</div>
+                                <div class="confirmation-value" id="summaryDiseaseDetails">لا يوجد</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">الحساسيات:</div>
+                                <div class="confirmation-value" id="summaryAllergies">لا يوجد</div>
+                            </div>
+                            <div class="confirmation-item">
+                                <div class="confirmation-label">الأدوية الحالية:</div>
+                                <div class="confirmation-value" id="summaryMedications">لا يوجد</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="confirmation-actions">
+                        <button class="btn" id="finalConfirmBtn">تأكيد الحجز النهائي</button>
+                        <button class="print-btn" id="printConfirmationBtn">طباعة التأكيد</button>
+                        <button class="btn btn-secondary" id="backToPatientInfoBtn">العودة إلى المعلومات الصحية</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم مواعيدي -->
+            <section id="my-appointments-section" class="section">
+                <h2 class="section-title"><i class="fas fa-calendar-check"></i> مواعيدي</h2>
+                <p>جميع المواعيد التي قمت بحجزها</p>
+                
+                <div id="appointmentsList">
+                    <!-- سيتم تعبئة المواعيد ديناميكياً -->
+                </div>
+            </section>
+        </div>
+
+        <!-- الفوتر -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>عن النظام</h3>
+                        <p>نظام حجز المواعيد الطبية هو نظام إلكتروني متكامل يهدف إلى تسهيل عملية حجز المواعيد الطبية وتوفير الوقت والجهد للمرضى.</p>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>اتصل بنا</h3>
+                        <p>البريد الإلكتروني: wasem766w@gmail.com</p>
+                        <p>الهاتف: +963 930032435</p>
+                        <p>العنوان: ادلب /الجمهورية العربية السورية</p>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>جميع الحقوق محفوظة &copy; 2025 نظام حجز المواعيد الطبية</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
